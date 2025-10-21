@@ -1,0 +1,571 @@
+.code-editor {
+    display: -moz-box;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #1e1e1e;
+    color: #d4d4d4;
+    font-family:-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif
+}
+
+.code-editor.loading {
+    display: -moz-box;
+    display: flex;
+    align-items: center;
+    justify-content:center
+}
+
+.code-editor.loading .loading-spinner {
+    font-size: 14px;
+    color:#858585
+}
+
+.code-editor .code-editor-header {
+    display: -moz-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 40px;
+    padding: 0 16px;
+    background: #252526;
+    border-bottom: 1px solid #333;
+    font-size:13px
+}
+
+.code-editor .code-editor-header .file-info {
+    display: -moz-box;
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width:0
+}
+
+.code-editor .code-editor-header .file-info .file-name {
+    font-weight: 500;
+    margin-right: 8px;
+    color:#ccc
+}
+
+.code-editor .code-editor-header .file-info .file-path {
+    color: #858585;
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow:ellipsis
+}
+
+.code-editor .code-editor-header .editor-actions {
+    display: -moz-box;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink:0
+}
+
+.code-editor .code-editor-header .editor-actions .cache-indicator {
+    display: -moz-box;
+    display: flex;
+    align-items: center;
+    color: #4ade80;
+    font-size:11px
+}
+
+.code-editor .code-editor-header .editor-actions .cache-indicator .cache-icon {
+    margin-right: 4px;
+    font-size: 12px;
+    line-height:1
+}
+
+.code-editor .code-editor-header .editor-actions .changes-indicator {
+    display: -moz-box;
+    display: flex;
+    align-items: center;
+    color: #f1c40f;
+    font-size:11px
+}
+
+.code-editor .code-editor-header .editor-actions .changes-indicator .dot {
+    margin-right: 4px;
+    font-size: 16px;
+    line-height:1
+}
+
+.code-editor .code-editor-header .editor-actions .refresh-button {
+    padding: 4px 6px;
+    background: transparent;
+    color: #ccc;
+    border: 1px solid #555;
+    border-radius: 3px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all .15s ease;
+    display: -moz-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height:24px
+}
+
+.code-editor .code-editor-header .editor-actions .refresh-button .refresh-icon {
+    font-size: 14px;
+    line-height: 1;
+    transition:transform .2s ease
+}
+
+.code-editor .code-editor-header .editor-actions .refresh-button:hover:not(:disabled) {
+    background: #444;
+    border-color: #777;
+    color:#fff
+}
+
+.code-editor .code-editor-header .editor-actions .refresh-button:hover:not(:disabled) .refresh-icon {
+    transform:rotate(180deg)
+}
+
+.code-editor .code-editor-header .editor-actions .refresh-button:disabled {
+    opacity: .4;
+    cursor:not-allowed
+}
+
+.code-editor .code-editor-header .editor-actions .refresh-button:disabled .refresh-icon {
+    transform:none
+}
+
+.code-editor .code-editor-header .editor-actions .save-button {
+    padding: 4px 12px;
+    background: #0e639c;
+    color: #fff;
+    border: none;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition:background-color .15s ease
+}
+
+.code-editor .code-editor-header .editor-actions .save-button:hover:not(:disabled) {
+    background:#17b
+}
+
+.code-editor .code-editor-header .editor-actions .save-button:disabled {
+    opacity: .6;
+    cursor:not-allowed
+}
+
+.code-editor .code-editor-header .editor-actions .readonly-indicator {
+    padding: 4px 8px;
+    background: #444;
+    color: #ccc;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight:500
+}
+
+.code-editor .code-editor-header .editor-actions .binary-indicator {
+    padding: 4px 8px;
+    background: #e67e22;
+    color: #fff;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight:500
+}
+
+.code-editor .code-editor-container {
+    flex: 1;
+    position:relative
+}
+
+.code-editor .code-editor-container .editor-loading {
+    display: -moz-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    font-size: 14px;
+    color:#858585
+}
+
+.code-editor .code-editor-binary, .code-editor .code-editor-error {
+    display: -moz-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 32px;
+    text-align:center
+}
+
+.code-editor .code-editor-binary .binary-icon, .code-editor .code-editor-binary .error-icon, .code-editor .code-editor-error .binary-icon, .code-editor .code-editor-error .error-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity:.6
+}
+
+.code-editor .code-editor-binary .binary-message, .code-editor .code-editor-binary .error-message, .code-editor .code-editor-error .binary-message, .code-editor .code-editor-error .error-message {
+    max-width:400px
+}
+
+.code-editor .code-editor-binary .binary-message h3, .code-editor .code-editor-binary .error-message h3, .code-editor .code-editor-error .binary-message h3, .code-editor .code-editor-error .error-message h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color:#ccc
+}
+
+.code-editor .code-editor-binary .binary-message p, .code-editor .code-editor-binary .error-message p, .code-editor .code-editor-error .binary-message p, .code-editor .code-editor-error .error-message p {
+    margin: 0 0 16px;
+    font-size: 14px;
+    color: #858585;
+    line-height:1.5
+}
+
+.code-editor .code-editor-binary .binary-message .file-info-details, .code-editor .code-editor-binary .error-message .file-info-details, .code-editor .code-editor-error .binary-message .file-info-details, .code-editor .code-editor-error .error-message .file-info-details {
+    background: #2d2d30;
+    border-radius: 4px;
+    padding: 12px;
+    margin-top: 16px;
+    text-align: left;
+    border:1px solid #333
+}
+
+.code-editor .code-editor-binary .binary-message .file-info-details p, .code-editor .code-editor-binary .error-message .file-info-details p, .code-editor .code-editor-error .binary-message .file-info-details p, .code-editor .code-editor-error .error-message .file-info-details p {
+    margin: 4px 0;
+    font-size: 12px;
+    color:#ccc
+}
+
+.code-editor .code-editor-binary .binary-message .file-info-details p strong, .code-editor .code-editor-binary .error-message .file-info-details p strong, .code-editor .code-editor-error .binary-message .file-info-details p strong, .code-editor .code-editor-error .error-message .file-info-details p strong {
+    color:#fff
+}
+
+@media (prefers-color-scheme: light) {
+    .code-editor {
+        background: #fff;
+        color:#333
+    }
+
+    .code-editor .code-editor-header {
+        background: #f8f8f8;
+        border-bottom-color:#e0e0e0
+    }
+
+    .code-editor .code-editor-header .file-name {
+        color:#333
+    }
+
+    .code-editor .code-editor-header .file-path {
+        color:#666
+    }
+
+    .code-editor .code-editor-header .cache-indicator {
+        color:#16a34a
+    }
+
+    .code-editor .code-editor-header .changes-indicator {
+        color:#e67e22
+    }
+
+    .code-editor .code-editor-header .refresh-button {
+        color: #666;
+        border-color:#ccc
+    }
+
+    .code-editor .code-editor-header .refresh-button:hover:not(:disabled) {
+        background: #f0f0f0;
+        border-color: #999;
+        color:#333
+    }
+
+    .code-editor .code-editor-header .save-button {
+        background:#06c
+    }
+
+    .code-editor .code-editor-header .save-button:hover:not(:disabled) {
+        background:#0052a3
+    }
+
+    .code-editor .code-editor-header .readonly-indicator {
+        background: #e0e0e0;
+        color:#666
+    }
+
+    .code-editor .code-editor-header .binary-indicator {
+        background:#d68910
+    }
+
+    .code-editor .editor-loading, .code-editor.loading .loading-spinner {
+        color:#666
+    }
+
+    .code-editor .code-editor-binary .binary-message h3, .code-editor .code-editor-binary .error-message h3, .code-editor .code-editor-error .binary-message h3, .code-editor .code-editor-error .error-message h3 {
+        color:#333
+    }
+
+    .code-editor .code-editor-binary .binary-message p, .code-editor .code-editor-binary .error-message p, .code-editor .code-editor-error .binary-message p, .code-editor .code-editor-error .error-message p {
+        color:#666
+    }
+
+    .code-editor .code-editor-binary .binary-message .file-info-details, .code-editor .code-editor-binary .error-message .file-info-details, .code-editor .code-editor-error .binary-message .file-info-details, .code-editor .code-editor-error .error-message .file-info-details {
+        background: #f8f8f8;
+        border-color:#e0e0e0
+    }
+
+    .code-editor .code-editor-binary .binary-message .file-info-details p, .code-editor .code-editor-binary .error-message .file-info-details p, .code-editor .code-editor-error .binary-message .file-info-details p, .code-editor .code-editor-error .error-message .file-info-details p {
+        color:#333
+    }
+
+    .code-editor .code-editor-binary .binary-message .file-info-details p strong, .code-editor .code-editor-binary .error-message .file-info-details p strong, .code-editor .code-editor-error .binary-message .file-info-details p strong, .code-editor .code-editor-error .error-message .file-info-details p strong {
+        color:#000
+    }
+}
+
+.monaco-editor .inputarea.ime-input, .monaco-editor .margin, .monaco-editor .monaco-editor-background {
+    background-color:transparent !important
+}
+
+.code-editor ::-webkit-scrollbar {
+    width: 8px;
+    height:8px
+}
+
+.code-editor ::-webkit-scrollbar-track {
+    background:#2d2d30
+}
+
+.code-editor ::-webkit-scrollbar-thumb {
+    background: #424242;
+    border-radius:4px
+}
+
+.code-editor ::-webkit-scrollbar-thumb:hover {
+    background:#4f4f4f
+}
+
+.code-editor ::-webkit-scrollbar-corner {
+    background:#2d2d30
+}
+
+.code-editor .editor-actions .download-button {
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    padding: 6px;
+    cursor: pointer;
+    transition: background-color .2s;
+    display: -moz-box;
+    display: flex;
+    align-items: center;
+    justify-content:center
+}
+
+.code-editor .editor-actions .download-button:hover {
+    background:hsla(0, 0%, 100%, .1)
+}
+
+.code-editor .editor-actions .download-button svg {
+    display:block
+}
+
+.file-preview-editor .flex-1.relative {
+    overflow:hidden
+}
+
+.file-preview-editor .flex-1.relative > div[class * =absolute] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height:100%
+}
+
+.file-preview-editor .code-editor-header {
+    display: -moz-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 40px;
+    padding: 0 16px;
+    background: #252526;
+    border-bottom: 1px solid #333;
+    font-size: 13px;
+    font-family:-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif
+}
+
+.file-preview-editor .code-editor-header .file-info {
+    display: -moz-box;
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width:0
+}
+
+.file-preview-editor .code-editor-header .file-info .file-name {
+    font-weight: 500;
+    margin-right: 8px;
+    color:#ccc
+}
+
+.file-preview-editor .code-editor-header .file-info .file-path {
+    color: #858585;
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow:ellipsis
+}
+
+.file-preview-editor .code-editor-header .editor-actions {
+    display: -moz-box;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink:0
+}
+
+.file-preview-editor .code-editor-header .editor-actions .readonly-indicator {
+    padding: 4px 8px;
+    background: #444;
+    color: #ccc;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight:500
+}
+
+@media (prefers-color-scheme: light) {
+    .file-preview-editor .code-editor-header {
+        background: #f8f8f8;
+        border-bottom-color: #e0e0e0;
+        color:#333
+    }
+
+    .file-preview-editor .code-editor-header .file-info .file-name {
+        color:#333
+    }
+
+    .file-preview-editor .code-editor-header .file-info .file-path {
+        color:#666
+    }
+
+    .file-preview-editor .code-editor-header .editor-actions .readonly-indicator {
+        background: #e0e0e0;
+        color: #666
+    }
+}
+
+/* Styles for rendered markdown in chat bubbles */
+.prose {
+  color: #d1d5db; /* text-gray-300 */
+  line-height: 1.6;
+}
+.prose :where(p) {
+  margin-top: 0.75em;
+  margin-bottom: 0.75em;
+}
+.prose :where(h1,h2,h3) {
+    margin-top: 1.2em;
+    margin-bottom: 0.6em;
+    line-height: 1.2;
+}
+.prose :where(h1,h2,h3,h4,h5,h6) {
+  color: #f9fafb; /* text-gray-50 */
+}
+
+.prose a {
+  color: #60a5fa; /* text-blue-400 */
+  text-decoration: underline;
+  transition: color 0.2s;
+}
+.prose a:hover {
+  color: #93c5fd; /* text-blue-300 */
+}
+
+.prose strong {
+  color: #f9fafb; /* text-gray-50 */
+}
+
+.prose ul, .prose ol {
+    padding-left: 1.5em;
+}
+
+.prose ul > li {
+    position: relative;
+    padding-left: 0.25em;
+}
+
+.prose ul > li::before {
+  content: '';
+  position: absolute;
+  background-color: #6b7280; /* text-gray-500 */
+  border-radius: 50%;
+  width: 0.375em;
+  height: 0.375em;
+  top: 0.6em;
+  left: -1em;
+}
+
+.prose ol > li::before {
+    color: #6b7280; /* text-gray-500 */
+}
+
+.prose blockquote {
+  border-left: 0.25em solid #4b5563; /* border-gray-600 */
+  color: #9ca3af; /* text-gray-400 */
+  padding-left: 1em;
+  margin-left: 0;
+  font-style: italic;
+}
+
+.prose code {
+  background-color: rgba(135,131,120,0.15);
+  color: #e5e7eb; /* text-gray-200 */
+  padding: 0.2em 0.4em;
+  margin: 0;
+  font-size: 85%;
+  border-radius: 6px;
+  font-family: "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.prose pre {
+  background-color: #111827; /* bg-gray-900 */
+  color: #e5e7eb; /* text-gray-200 */
+  padding: 1em;
+  border-radius: 8px;
+  overflow-x: auto;
+  border: 1px solid #374151; /* border-gray-700 */
+}
+
+.prose pre code {
+  background-color: transparent;
+  padding: 0;
+  margin: 0;
+  font-size: 100%;
+  border-radius: 0;
+  border: none;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.prose thead {
+    border-bottom: 2px solid #4b5563; /* border-gray-600 */
+}
+
+.prose tbody tr {
+    border-bottom: 1px solid #374151; /* border-gray-700 */
+}
+.prose tbody tr:last-child {
+    border-bottom: none;
+}
+
+.prose td, .prose th {
+    padding: 0.5em 1em;
+    border: 1px solid #374151;
+}
+.prose th {
+    font-weight: 600;
+}
